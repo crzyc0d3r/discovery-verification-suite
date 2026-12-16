@@ -16,22 +16,21 @@ For a new method use `python -m verification --measurements methods.json --json`
 
 ## How it works
 
-For each metric, let g(x) be the nonnegative distance to the attainable limit, G the same distance at zero skill, and f the positive noise floor. The evaluator clips `1 − log1p(g(x)/f) / log1p(G/f)` to the unit interval. At a limit of 99 and a floor of 1, the score at 90 is 0.5 when zero skill is 0. An observation beyond the limit earns full credit and a review flag.
+For each metric, let $`g(x)`$ be the gap between the observation and the attainable limit, clipped to zero at or beyond the limit. Let $`G`$ be the gap at zero skill and $`f`$ the positive noise floor. The metric score is
 
-The weighted average is multiplied by `exp(−sum(overruns))`, where each overrun is the excess above an upper bound or shortfall below a lower bound, divided by a tolerance. Scores are averaged first over required settings and then equally over tasks. The method with the highest final score ranks first. Reference margins reflect the best reference for each task. Changing the references leaves the absolute scores unchanged.
+```math
+s(x) = \min\left(1,\max\left(0, 1 -
+  \frac{\log(1 + g(x)/f)}{\log(1 + G/f)}
+\right)\right).
+```
 
-~~~mermaid
-flowchart TD
-  R[Frozen rubric] --> J[Join required settings]
-  M[Measured results] --> J
-  J -->|Incomplete| Z[Zero for that setting]
-  J -->|Complete| G[Score metric gaps]
-  G --> P[Apply resource penalties]
-  P --> A[Average settings per task]
-  Z --> A
-  A --> F[Average task scores]
-  A --> C[Compare with references]
-~~~
+For a metric where higher is better, a limit of 99, a zero-skill value of 0 and a floor of 1 give $`s(90) = 0.5`$. An observation beyond the limit earns full credit and a review flag.
+
+For each setting, multiply the weighted mean of the metric scores by $`\exp(-\sum_j v_j)`$. Each overrun $`v_j`$ is the excess above an upper bound or shortfall below a lower bound, divided by its tolerance. A satisfied constraint contributes zero.
+
+The task score is 100 times the mean across its required settings. The final score weights all tasks equally. The method with the highest final score ranks first. Reference margins reflect the best reference for each task. Changing the references leaves the absolute scores unchanged.
+
+![A fixed rubric scores every required setting, counting missing measurements as zero before averaging.](docs/architecture.svg)
 
 ## Code map
 
