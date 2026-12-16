@@ -1,0 +1,206 @@
+[
+  {
+    "method": "baseline",
+    "results": [
+      {
+        "task": "labels",
+        "settings": [
+          {
+            "id": "formal",
+            "values": {
+              "accuracy": 65,
+              "loss": 34,
+              "cost": 8
+            }
+          },
+          {
+            "id": "short",
+            "values": {
+              "accuracy": 60,
+              "loss": 39,
+              "cost": 8
+            }
+          },
+          {
+            "id": "noisy",
+            "values": {
+              "accuracy": 72,
+              "loss": 27,
+              "cost": 8
+            }
+          }
+        ]
+      },
+      {
+        "task": "suggestions",
+        "settings": [
+          {
+            "id": "rare",
+            "values": {
+              "recall": 61,
+              "coverage": 86
+            }
+          },
+          {
+            "id": "popular",
+            "values": {
+              "recall": 58,
+              "coverage": 86
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "balanced",
+    "results": [
+      {
+        "task": "labels",
+        "settings": [
+          {
+            "id": "formal",
+            "values": {
+              "accuracy": 94,
+              "loss": 5,
+              "cost": 8
+            }
+          },
+          {
+            "id": "short",
+            "values": {
+              "accuracy": 95,
+              "loss": 4,
+              "cost": 8
+            }
+          },
+          {
+            "id": "noisy",
+            "values": {
+              "accuracy": 92,
+              "loss": 7,
+              "cost": 8
+            }
+          }
+        ]
+      },
+      {
+        "task": "suggestions",
+        "settings": [
+          {
+            "id": "rare",
+            "values": {
+              "recall": 94,
+              "coverage": 86
+            }
+          },
+          {
+            "id": "popular",
+            "values": {
+              "recall": 93,
+              "coverage": 86
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "specialist",
+    "results": [
+      {
+        "task": "labels",
+        "settings": [
+          {
+            "id": "formal",
+            "values": {
+              "accuracy": 99,
+              "loss": 0,
+              "cost": 8
+            }
+          },
+          {
+            "id": "short",
+            "values": {
+              "accuracy": 5,
+              "loss": 94,
+              "cost": 8
+            }
+          }
+        ]
+      },
+      {
+        "task": "suggestions",
+        "settings": [
+          {
+            "id": "rare",
+            "values": {
+              "recall": 0,
+              "coverage": 86
+            }
+          },
+          {
+            "id": "popular",
+            "values": {
+              "recall": 99,
+              "coverage": 86
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "overspend",
+    "results": [
+      {
+        "task": "labels",
+        "settings": [
+          {
+            "id": "formal",
+            "values": {
+              "accuracy": 98,
+              "loss": 1,
+              "cost": 13
+            }
+          },
+          {
+            "id": "short",
+            "values": {
+              "accuracy": 98,
+              "loss": 1,
+              "cost": 13
+            }
+          },
+          {
+            "id": "noisy",
+            "values": {
+              "accuracy": 98,
+              "loss": 1,
+              "cost": 13
+            }
+          }
+        ]
+      },
+      {
+        "task": "suggestions",
+        "settings": [
+          {
+            "id": "rare",
+            "values": {
+              "recall": 97,
+              "coverage": 70
+            }
+          },
+          {
+            "id": "popular",
+            "values": {
+              "recall": 97,
+              "coverage": 70
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

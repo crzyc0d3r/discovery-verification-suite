@@ -1,0 +1,59 @@
+[
+  {
+    "name": "labels",
+    "settings": [
+      "formal",
+      "short",
+      "noisy"
+    ],
+    "metrics": [
+      {
+        "name": "accuracy",
+        "direction": "max",
+        "skill": 0,
+        "limit": 99,
+        "floor": 1,
+        "weight": 3
+      },
+      {
+        "name": "loss",
+        "direction": "min",
+        "skill": 99,
+        "limit": 0,
+        "floor": 1
+      }
+    ],
+    "bounds": [
+      {
+        "name": "cost",
+        "side": "upper",
+        "limit": 10,
+        "tolerance": 2
+      }
+    ]
+  },
+  {
+    "name": "suggestions",
+    "settings": [
+      "rare",
+      "popular"
+    ],
+    "metrics": [
+      {
+        "name": "recall",
+        "direction": "max",
+        "skill": 0,
+        "limit": 99,
+        "floor": 1
+      }
+    ],
+    "bounds": [
+      {
+        "name": "coverage",
+        "side": "lower",
+        "limit": 80,
+        "tolerance": 10
+      }
+    ]
+  }
+]
