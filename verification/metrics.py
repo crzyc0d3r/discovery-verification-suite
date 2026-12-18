@@ -8,7 +8,7 @@ def calibrate(repeats, sampling_error, epsilon=1e-9):
     values = list(map(number, repeats))
     if len(values) < 2 or number(sampling_error) < 0 or number(epsilon) <= 0:
         raise ValueError("invalid calibration data")
-    return max(epsilon, stdev(values), sampling_error)
+    return max(number(epsilon), stdev(values), number(sampling_error))
 
 
 def log_ratio(gap, floor):

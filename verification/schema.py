@@ -4,9 +4,15 @@ import math
 
 
 def number(x):
-    if type(x) not in (int, float) or not math.isfinite(x):
+    if type(x) not in (int, float):
         raise ValueError("expected a finite real number")
-    return float(x)
+    try:
+        value = float(x)
+    except OverflowError:
+        raise ValueError("expected a finite real number") from None
+    if not math.isfinite(value):
+        raise ValueError("expected a finite real number")
+    return value
 
 
 def key(value):
@@ -75,6 +81,9 @@ class Task:
         object.__setattr__(self, "settings", unique(self.settings))
         object.__setattr__(self, "metrics", tuple(self.metrics))
         object.__setattr__(self, "bounds", tuple(self.bounds))
+        if not all(isinstance(m, Metric) for m in self.metrics) or \
+                not all(isinstance(b, Bound) for b in self.bounds):
+            raise ValueError("expected Metric and Bound objects")
         unique([m.name for m in self.metrics] + [b.name for b in self.bounds])
         if not self.metrics:
             raise ValueError("a task needs a metric")

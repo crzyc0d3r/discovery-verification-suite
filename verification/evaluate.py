@@ -30,6 +30,7 @@ def setting(task, values):
 
 
 def evaluate(tasks, submission):
+    tasks = tuple(tasks)
     unique(t.name for t in tasks)
     data = parse_submission(tasks, submission)
     details = {}
@@ -44,6 +45,9 @@ def evaluate(tasks, submission):
 
 
 def compare(tasks, methods, references):
+    tasks = tuple(tasks)
+    if isinstance(references, (str, bytes)):
+        raise ValueError("references must be a collection of identifiers")
     scored = [evaluate(tasks, method) for method in methods]
     names = unique(row["method"] for row in scored)
     if not references or not set(references) <= set(names):
